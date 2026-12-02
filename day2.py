@@ -23,4 +23,33 @@ def totalDistance(input:str)->int:
         start = c
     return total
 
-print(totalDistance(input))
+def getCounts(input:str)->dict:
+    counts = {}
+    for c in list(input):
+        counts[c]=counts.get(c,0)+1
+    return counts
+
+def buildInstruction(input:str)->str:
+    start = "r"
+    output=""
+    counts = getCounts(input)
+    while( counts !={}):
+        #get tuple of counts.keys,distance 
+        m = map(lambda e: distance(start,e),counts.keys())
+        instrDist = list(zip(counts.keys(),m))
+        instrDist.sort(reverse=True,key=lambda e: e[1])
+        #find furthest instruction]
+        inst = instrDist[0][0]
+        #add first element to output
+        output+=inst
+        #set start = element added
+        start=inst
+        #subtract 1 from value of counts, pop if zero
+        counts[inst]-=1
+        if(counts[inst]==0):
+            counts.pop(inst)
+    return output
+
+
+# print(buildInstruction(input))
+print(totalDistance(buildInstruction(input)))
