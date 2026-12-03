@@ -50,6 +50,16 @@ def buildInstruction(input:str)->str:
             counts.pop(inst)
     return output
 
+def simpleBuildInstruction(input:str)->str:
+    l = list(input)
+    l.sort(reverse=True,key=lambda e: distance('r',e))
+    out = ""
+    for c in l:
+        out+=c
+    return out
+
+    
+
 
 # print(buildInstruction(input))
-print(totalDistance(buildInstruction(input)))
+print(totalDistance(simpleBuildInstruction(input)))
