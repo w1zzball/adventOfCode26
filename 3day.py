@@ -47,3 +47,8 @@ class Grid:
                         count+=1
         return count
 
+f=open("./mapDay3.txt")
+input=f.read()
+grid = Grid(input)
+count = grid.countSquares()
+print(count)
