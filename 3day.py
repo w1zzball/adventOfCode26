@@ -57,29 +57,25 @@ class Grid:
             #if no # found
             return False
         return(nextRight+x+1,y)
-    
 
-# def countSquares(grid:str):
-#     rows, cols = getRowCol(grid)
-#     rowNum = len(rows)
-#     colNum = len(cols)
-#     def hasDown(i,j):
-#         if j==colNum:
-#             return ((-1,-1),False)
-#         else:
-#             nextDwn = cols[i][j+1::].find("#")
-#             if nextDwn == -1:
-#                 return ((-1,-1),False)
-#             else:
-#                 return ((i,nextDwn+j+1),True)
-#
-#     def hasSquare(i,j):
-#         out = True
-#         hasDwn, nextDown = hasDown(i,j)
-#         hasLft, nextLeft = hasLeft(i,j)
-#     count = 0
-#     for i in range(rowNum):
-#         for j in range(colNum):
-#             if rows[i][j]=="#"
-            # if hasSquare(i,j)
+    def hasSquare(self,x:int,y:int)->bool:
+        #from x,y, check if hasRight, then if, check if that has hasDown
+        r = self.hasRight(x,y)
+        if not r:
+            return False
+        assert type(r) == tuple
+        _x,_y = r
+        d = self.hasDown(_x,_y)
+        if not d:
+            return False
+        #same but check down then right
+        d = self.hasDown(x,y)
+        if not d:
+            return False
+        assert type(d)==tuple
+        _x,_y = d
+        r = self.hasRight(_x,_y)
+        if not r:
+            return False
+        return True
 
