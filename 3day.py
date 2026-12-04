@@ -65,6 +65,9 @@ class Grid:
                         count+=1
         return count
 
+
+#TODO use string interpolation instead of loops
+
 f=open("./mapDay3.txt")
 input=f.read()
 # grid = Grid(input)
