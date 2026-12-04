@@ -1,27 +1,3 @@
-testGrid = """
-#...#
-.....
-.....
-.....
-#...#
-""".strip()
-
-testGrid2="""
-.#..#
-.....
-.....
-.#..#
-.....
-""".strip()
-
-testGrid3="""
-#.###
-.##.#
-##.##
-.#.#.
-.##.#
-"""
-
 class Grid:
     grid: str
     rows: list[str]
@@ -48,66 +24,26 @@ class Grid:
         return s
 
 
-    def hasDown(self,x:int,y:int)->tuple[int,int]|bool:
-        """checks if the column below x,y contains #"""
-        if(y>=self.rowNum-1 or x>=self.colNum):
-            #if at end
+    def hasSquare(self,x:int,y:int,sideLen:int)->bool:
+        try:
+            TL=self.rows[y][x]=="#"
+            TR=self.rows[y][x+sideLen+1]=="#"
+            BL=self.rows[y+sideLen+1][x]=="#"
+            BR=self.rows[y+sideLen+1][x+sideLen+1]=="#"
+            return (TL and TR and BL and BR)
+        except Exception :
             return False
-        col = self.cols[x]
-        nextDown = col[y+1::].find("#")
-        if nextDown==-1:
-            #if no # found
-            return False
-        return(x,nextDown+y+1)
-
-    def hasRight(self,x:int,y:int)->tuple[int,int]|bool:
-        """checks if the column below x,y contains #"""
-        if(x>=self.colNum-1 or y>=self.rowNum):
-            #if at end
-            return False
-        row = self.rows[y]
-        nextRight = row[x+1::].find("#")
-        if nextRight==-1:
-            #if no # found
-            return False
-        return(nextRight+x+1,y)
-
-    def hasSquare(self,x:int,y:int)->bool:
-        #from top left check if hasRight, then if, check if that has hasDown
-        topRight = self.hasRight(x,y)
-        if not topRight:
-            return False
-        assert type(topRight) == tuple
-        _x,_y = topRight
-        bottomRight = self.hasDown(_x,_y)
-        if not bottomRight:
-            return False
-        #same but check down then right
-        bottomLeft = self.hasDown(x,y)
-        if not bottomLeft:
-            return False
-        assert type(bottomLeft)==tuple
-        _x,_y = bottomLeft
-        _bottomRight = self.hasRight(_x,_y)
-        if not _bottomRight:
-            return False
-        if(_bottomRight == bottomRight):
-            print(f"""
-                  Square found 
-                  TL:({x},{y}) 
-                  TR:{topRight} 
-                  BL:{bottomLeft} 
-                  BR:{bottomRight}""")
-            return True
 
     def countSquares(self)->int:
         count=0
-        for x in range(self.colNum):
-            for y in range(self.rowNum):
-                if(self.rows[y][x]!="#"):
-                    continue
-                if(self.hasSquare(x,y)):
-                    print(f"Square found starting at TR: ({x},{y})")
-                    count+=1
+        maxLen = self.colNum if self.colNum > self.rowNum else self.rowNum
+        for i in range(maxLen,-1,-1):
+            for x in range(self.colNum):
+                for y in range(self.rowNum):
+                    if(self.rows[y][x]!="#"):
+                        continue
+                    if(self.hasSquare(x,y,i)):
+                        # print(f"Square found sideLen: {i+2} starting at TR: ({x},{y})")
+                        count+=1
         return count
 
