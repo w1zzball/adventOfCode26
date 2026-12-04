@@ -24,31 +24,49 @@ class Grid:
         return s
 
 
-    def hasSquare(self,x:int,y:int,sideLen:int)->bool:
+    def hasSquare(self,x:int,y:int,sideLen:int,rot:int)->bool:
+        """count squares with a rotation factor between 0 and sideLen-1"""
         try:
-            TL=self.rows[y][x]=="#"
-            TR=self.rows[y][x+sideLen+1]=="#"
-            BL=self.rows[y+sideLen+1][x]=="#"
-            BR=self.rows[y+sideLen+1][x+sideLen+1]=="#"
+            TL=self.rows[y][x+rot]=="#"
+            TR=self.rows[y+rot][x+sideLen-1]=="#"
+            BL=self.rows[y+sideLen-1-rot][x]=="#"
+            BR=self.rows[y+sideLen-1][x+sideLen-1-rot]=="#"
             return (TL and TR and BL and BR)
         except Exception :
             return False
 
+    def countWithRotation(self,x:int,y:int,sideLen:int)->int:
+        count=0
+        for r in range(sideLen-1):
+            count+=self.hasSquare(x,y,sideLen,r)
+        return count
+
+    def countSquaresWithRot(self)->int:
+        count=0
+        maxLen = self.colNum if self.colNum > self.rowNum else self.rowNum
+        for i in range(maxLen,1,-1):
+            for x in range(self.colNum):
+                for y in range(self.rowNum):
+                    # if(self.rows[y][x]!='#'):
+                        # continue
+                    count+=self.countWithRotation(x,y,i)
+        return count
+
     def countSquares(self)->int:
         count=0
         maxLen = self.colNum if self.colNum > self.rowNum else self.rowNum
-        for i in range(maxLen,-1,-1):
+        for i in range(maxLen,1,-1):
             for x in range(self.colNum):
                 for y in range(self.rowNum):
                     if(self.rows[y][x]!="#"):
                         continue
-                    if(self.hasSquare(x,y,i)):
+                    if(self.hasSquare(x,y,i,0)):
                         # print(f"Square found sideLen: {i+2} starting at TR: ({x},{y})")
                         count+=1
         return count
 
 f=open("./mapDay3.txt")
 input=f.read()
-grid = Grid(input)
-count = grid.countSquares()
-print(count)
+# grid = Grid(input)
+# count = grid.countSquares()
+# print(count)
