@@ -6,7 +6,6 @@ o??v???y->ovyvo
 ?b?????->b
 ?????->*
 """
-from os import replace
 import re
 
 
@@ -34,26 +33,6 @@ def canMatch(regx:str,string:str):
 def toRegex(s:str)->str:
     """????a"->...."""
     return s.replace("?",".")
-
-
-def bruteForce(code:str):
-    charList = ["r","o","y","g","b","v","?"]
-    chars = [c for c in charList if c in code ]
-    codeRegex = code.replace("?",".")
-    if chars == ["?"]:
-        return "r"
-    else:
-        shortest = ""
-        for i in range(len(code)):
-            if code[i]!="?":
-                shortest+=f"{code[i]}"
-            else:
-                shortest+=chars[0]
-            if(set(shortest)==(set(code)-set("?"))):#if they contain all the chars
-                matches = re.findall(codeRegex,shortest*(len(code)//len(shortest)+1))
-                if (matches!=[]):
-                    return shortest
-    return code.replace("?","r")
 
 def checkPossible(code:str,div:int)->bool:
     for i in range(div):
