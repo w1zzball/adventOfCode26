@@ -1,9 +1,10 @@
+from itertools import product
+#[7] [*5] [1->9] [/3] [oct] [0->5] [9] [*9] [bksp]
+
 class Microwave:
     number:str
-    buttons = [] 
     def __init__(self) -> None:
         self.number = "0"
-        self.buttons=[self.append, self.mult,self.div,self.toOct,self.bksp ]
 
     def __repr__(self) -> str:
         return self.number
@@ -23,12 +24,36 @@ class Microwave:
     def div(self,n:str)->None:
         self.number=str(int(self.number)//int(n))
 
-    def toOct(self,_:str)->None:
+    def repl(self,a:str,b:str)->None:
+        self.number.replace(a,b)
+    def toOct(self)->None:
         self.number=oct(int(self.number))[2:]
 
-    def bksp(self,_:str)->None:
+    def bksp(self)->None:
         if(len(self.number)==1):
             self.number="0"
         else:
             self.number=self.number[:-1]
 
+
+buttons = [
+        lambda m : m.append("7"),
+        lambda m : m.mult("5"),
+        lambda m : m.repl("1","9"),
+        lambda m : m.div("3"),
+        lambda m : m.toOct(),
+        lambda m : m.repl("0","5"),
+        lambda m : m.append("9"),
+        lambda m : m.bksp
+        ]
+m = Microwave()
+combos = list(product(buttons,buttons,buttons))
+reachableNums = []
+# for i in ["9","7"]:
+# m.append(i) #punch button
+for combo in combos:
+    for f in combo:
+        f(m)
+    if int(m.number) not in reachableNums:
+        reachableNums.append(int(m.number))
+    m.reset()
