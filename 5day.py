@@ -89,7 +89,7 @@ def getOcts(n:int)->list[int]:
     while(len(octl)<5):
         if octl not in arr:
             arr.append(int(octl))
-            print(octl)
+            # print(octl)
         octl = oct(int(octl))[2:]
     return arr
 
@@ -114,7 +114,26 @@ def getAppends(n:int,m:int)->list[int]:
         arr.append(int(s))
         s+=str(m)
     return arr
-    
-        
+
+def getRepl(l:list[int],a:str,b:str)->list[int]:
+    arr = []
+    for n in l:
+        s=str(n).replace(a,b)
+        arr.append(s)
+    return arr
+
+def moreButtons(l:list[int])->list[int]:
+    arr = l 
+    for n in reachableNums:
+        print(n)
+        arr+=getOcts(n)
+        arr+=getAppends(n,7)
+        arr+=getAppends(n,9)
+    arr += getRepl(arr,"1","9")
+    arr += getRepl(arr,"0","5")
+    return arr
+
+# moreNums = moreButtons( reachableNums )
+# moreNums=list(set(moreNums))
 
 
