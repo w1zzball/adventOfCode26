@@ -1,5 +1,6 @@
-from typing import Set
-
+# from typing import Set
+f = open("./6dayInput.txt")
+input = f.read()
 exampleInput = """
 7-8
 6-9,8
@@ -10,7 +11,10 @@ exampleInput = """
 8-3
 """
 
-def genGraph(input:str)->dict[int,list[int]]:
+type graph = dict[int,list[int]]
+type edges = list[set[int,int]]
+
+def genGraph(input:str)->graph:
     graphDict = {}
     for line in input.strip().split("\n"):
         node, edges =line.split("-")
@@ -23,7 +27,7 @@ def genGraph(input:str)->dict[int,list[int]]:
             graphDict[node]=e
     return graphDict
 
-def getEdges(graph:dict[int,list[int]])->list[set[int,int]]:
+def getEdges(graph:graph)->edges:
     edgeList=[]
     for node,edges in graph.items():
         for edge in edges:
@@ -31,10 +35,28 @@ def getEdges(graph:dict[int,list[int]])->list[set[int,int]]:
                 edgeList.append({node,edge})
     return edgeList
 
-def edgeCount(graph:dict[int,list[int]])->dict[int,int]:
+def edgeCount(graph:graph)->dict[int,int]:
     countDict = {}
     edges = getEdges(graph)
     for node in graph.keys():
         countDict[node]=len([e for e in edges if node in e])
     return countDict
+
+def stripOuter(graph:graph)->graph:
+    stripped = []
+    ec = edgeCount(graph)
+    for node,count in ec.items():
+        if count < 4:
+            stripped.append(node)
+    for node,edges in graph.items():
+            graph[node]=[e for e in edges if e not in stripped]
+    for node in stripped:
+        graph.pop(node)
+    return graph
+
+g = genGraph(input)
+while len(g)!=1:
+    g=stripOuter(g)
+print(g.keys())
+
 
