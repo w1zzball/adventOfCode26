@@ -13,6 +13,11 @@ class Board:
     cols:list[str]
     width:int
     height:int
+    isBlocked:dict = {
+            "up": lambda self,x,y: self.rows[y-1][x] in ["#","J","-","L"],
+            "down": lambda self,x,y: self.rows[y+1][x] in ["#","F","-","7"],
+
+            }
     def __init__(self,s:str) -> None:
         self.grid = s.strip()
         self.rows = self.grid.split("\n")
@@ -29,4 +34,7 @@ class Board:
     def __repr__(self) -> str:
         return self.grid
 
+    def fillDR(self,x:int,y:int)->None:
+        #for given square, check neighbours, get list of blocked 
+        
 board = Board(exampleInput1)
